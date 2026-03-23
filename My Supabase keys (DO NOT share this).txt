@@ -1,0 +1,4 @@
+My Supabase keys (DO NOT share this):
+
+URL:      https://rhjhraoztkkexetgtvai.supabase.co
+ANON KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJoamhyYW96dGtrZXhldGd0dmFpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyNDg1NzMsImV4cCI6MjA4ODgyNDU3M30.IeHnzlaYbph3rV6WNX-BNG9evs_Wdmr-SUDaWAyF0a4
