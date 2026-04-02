@@ -1,21 +1,17 @@
-import { Activity, LayoutDashboard, ClipboardList, TrendingUp, FileText, LogOut, Stethoscope, Users } from 'lucide-react'
+import { Activity, LayoutDashboard, ClipboardList, TrendingUp, FileText, LogOut, Stethoscope, Users, UserCircle, Link } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 const NAV_PATIENT = [
-  { key: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { key: 'data-entry', icon: ClipboardList, label: 'Add Health Data' },
-  { key: 'trends', icon: TrendingUp, label: 'My Trends' },
-  { key: 'reports', icon: FileText, label: 'PDF Reports' },
-]
-const NAV_DOCTOR = [
-  { key: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { key: 'patients', icon: Users, label: 'All Patients' },
-  { key: 'data-entry', icon: ClipboardList, label: 'Add Record' },
+  { key: 'dashboard',  icon: LayoutDashboard, label: 'Dashboard' },
+  { key: 'data-entry', icon: ClipboardList,   label: 'Add Health Data' },
+  { key: 'trends',     icon: TrendingUp,      label: 'My Trends' },
+  { key: 'reports',    icon: FileText,        label: 'PDF Reports' },
+  { key: 'doctor',     icon: Link,            label: 'My Doctor' },
+  { key: 'profile',    icon: UserCircle,      label: 'My Profile' },
 ]
 
 export default function Sidebar({ active, onNav }) {
   const { profile, logout } = useAuth()
-  const nav = profile?.role === 'doctor' ? NAV_DOCTOR : NAV_PATIENT
 
   return (
     <div className="w-56 min-h-screen bg-slate-900 flex flex-col text-white shrink-0">
@@ -27,15 +23,13 @@ export default function Sidebar({ active, onNav }) {
       </div>
       <div className="px-4 py-3 border-b border-white/5">
         <div className="flex items-center gap-2">
-          {profile?.role === 'doctor'
-            ? <Stethoscope size={13} className="text-sky-400" />
-            : <Activity size={13} className="text-emerald-400" />}
-          <span className="text-xs text-slate-400 capitalize">{profile?.role}</span>
+          <Activity size={13} className="text-emerald-400" />
+          <span className="text-xs text-slate-400 capitalize">Patient</span>
         </div>
         <div className="text-sm font-medium mt-0.5 truncate">{profile?.name}</div>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-1">
-        {nav.map(item => {
+        {NAV_PATIENT.map(item => {
           const Icon = item.icon
           const isActive = active === item.key
           return (
